@@ -1,21 +1,22 @@
-"""Write the last-cookie excuse to /output/entry.txt."""
+"""Last cookie confession entry."""
 
-from pathlib import Path
+import os
 
-LINE = (
-    "I ate the last cookie to protect Santa from "
-    "another year of pretending the chimney still fits."
-)
+LINE = "I ate the last cookie to protect Santa from another year of pretending the chimney still fits."
+
+
+def validate(text: str) -> None:
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must be a single line")
+    if not text.strip() or len(text) > 120:
+        raise ValueError("entry must be non-empty and at most 120 characters")
 
 
 def main() -> None:
-    if "\n" in LINE:
-        raise ValueError("cookie excuse must be a single line")
-    if not 1 <= len(LINE) <= 120:
-        raise ValueError(f"cookie excuse length out of range: {len(LINE)}")
-    out = Path("/output/entry.txt")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(LINE + "\n", encoding="utf-8")
+    validate(LINE)
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
     print(LINE)
 
 
